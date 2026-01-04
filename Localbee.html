@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalBee App Concept & Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --bee-amber: #f59e0b;
+            --background-light: #f8fafc;
+        }
+        body {
+            background-color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .flow-poster {
+            max-width: 1200px;
+            width: 95%;
+            background-color: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 40px 60px;
+        }
+        .app-concept-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .phone-mockup-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .phone-frame {
+            width: 300px;
+            height: 600px;
+            background: #1e293b;
+            border-radius: 36px;
+            padding: 10px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4);
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--background-light);
+            border-radius: 26px;
+            overflow-y: scroll;
+            padding: 10px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        .phone-screen::-webkit-scrollbar {
+            display: none; /* Hide scrollbar for aesthetics */
+        }
+        .phone-screen {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .flow-step-title {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+        .screen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5px;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+        .search-bar {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .store-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid var(--bee-amber);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .product-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+        .checkout-summary-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .delivery-time-badge {
+            background-color: var(--bee-amber);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .callout {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flow-poster">
+        <h1 class="text-5xl font-extrabold text-gray-800 mb-2">Local<span style="color: var(--bee-amber);">Bee</span> Product Flow</h1>
+        <p class="text-xl text-gray-500 mb-12">Bringing Hyperlocal Retail to the Customer's Doorstep</p>
+
+        <div class="app-concept-grid">
+
+            <!-- SCREEN 1: DISCOVERY (Home/Search) -->
+            <div class="phone-mockup-container">
+                <div class="flow-step-title mb-4">Step 1: Discover Local</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="screen-header">
+                            <div><i class="fa-solid fa-location-dot text-red-500"></i> Ernakulam, Palarivattom</div>
+                            <div>10:30 AM</div>
+                        </div>
+
+                        <h2 class="text-2xl font-bold text-gray-900 mt-2 mb-4">What do you need today?</h2>
+
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass text-gray-400 mr-2"></i>
+                            <span class="text-gray-500">Search products or stores...</span>
+                        </div>
+
+                        <div class="callout">
+                            <i class="fa-solid fa-bolt text-blue-600 mr-2"></i> find stores in your location 
+                        </div>
+
+                        <h3 class="text-lg font-semibold text-gray-700 mb-3">Shops Near You (30 Min Delivery)</h3>
+
+                        <!-- Groceries -->
+                        <div class="store-card">
+                            <p class="font-bold text-gray-900">Veena General Store</p>
+                            <p class="text-xs text-gray-500 mt-1">Groceries, Dairy, Home Goods | Open Now</p>
+                        </div>
+                        <!-- Pharmacy -->
+                        <div class="store-card" style="border-left-color: #10b981;">
+                            <p class="font-bold text-gray-900">Apollo Pharmacy (Palarivattom)</p>
+                            <p class="text-xs text-gray-500 mt-1">Medicines, First Aid, Wellness | 24/7</p>
+                        </div>
+                        <!-- Meat/Fish -->
+                        <div class="store-card" style="border-left-color: #f43f5e;">
+                            <p class="font-bold text-gray-900">Kuttan's Fresh Fish Mart</p>
+                            <p class="text-xs text-gray-500 mt-1">Fresh Catch Daily | Limited Stock</p>
+                        </div>
+                         <!-- Bakery -->
+                        <div class="store-card" style="border-left-color: #3b82f6;">
+                            <p class="font-bold text-gray-900">Supreme Bakers & Cafe</p>
+                            <p class="text-xs text-gray-500 mt-1">Cakes, Breads, Snacks | Pickup Only</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-600 mt-2">The app uses GPS to show only local businesses that can fulfill <span class="font-bold">instant delivery</span>.</p>
+            </div>
+
+            <!-- SCREEN 2: ENGAGEMENT (Storefront & Cart) -->
+            <div class="phone-mockup-container">
+                <div class="flow-step-title mb-4">Step 2: Shop & Build Cart</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="screen-header">
+                            <div><i class="fa-solid fa-chevron-left"></i></div>
+                            <div><i class="fa-solid fa-cart-shopping text-gray-700"></i> <span class="text-xs">(3)</span></div>
+                        </div>
+
+                        <h2 class="text-xl font-bold text-gray-900 mb-1">Veena General Store</h2>
+                        <p class="text-xs text-gray-500 mb-4">200m away | Closes at 9:00 PM</p>
+
+                        <div class="callout mb-4 bg-yellow-50 border-yellow-300">
+                             <i class="fa-solid fa-bell text-yellow-600 mr-2"></i> Low stock on Basmati Rice. Order now!
+                        </div>
+
+                        <h3 class="text-lg font-semibold text-gray-700 mb-3">Dairy & Eggs</h3>
+
+                        <!-- Product 1: In Cart -->
+                        <div class="product-item">
+                            <div class="product-placeholder bg-blue-100"><i class="fa-solid fa-cheese text-blue-600"></i></div>
+                            <div class="flex-grow">
+                                <p class="text-sm font-medium">Amul Butter (250g)</p>
+                                <p class="text-xs text-gray-500">₹145</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-minus text-gray-500 text-xs"></i>
+                                <span class="font-bold text-sm">1</span>
+                                <i class="fa-solid fa-plus text-white p-1 rounded-full bg-green-500 text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Product 2: Not in Cart -->
+                        <div class="product-item">
+                            <div class="product-placeholder"><i class="fa-solid fa-egg"></i></div>
+                            <div class="flex-grow">
+                                <p class="text-sm font-medium">Country Eggs (6 pack)</p>
+                                <p class="text-xs text-gray-500">₹70</p>
+                            </div>
+                            <button class="text-blue-600 border border-blue-600 px-3 py-1 text-xs rounded-full">Add</button>
+                        </div>
+
+                        <!-- Product 3: In Cart -->
+                        <div class="product-item">
+                            <div class="product-placeholder bg-blue-100"><i class="fa-solid fa-mug-hot text-blue-600"></i></div>
+                            <div class="flex-grow">
+                                <p class="text-sm font-medium">Tetley Tea Bags (100)</p>
+                                <p class="text-xs text-gray-500">₹290</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-minus text-gray-500 text-xs"></i>
+                                <span class="font-bold text-sm">1</span>
+                                <i class="fa-solid fa-plus text-white p-1 rounded-full bg-green-500 text-xs"></i>
+                            </div>
+                        </div>
+
+                        <div class="h-12"></div> <!-- Spacer for scrolling -->
+
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-white border-t border-gray-100 rounded-b-2xl">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-bold text-lg text-gray-900">₹535.00</p>
+                                    <p class="text-xs text-gray-500">3 Items in Cart</p>
+                                </div>
+                                <button class="bg-green-600 text-white font-bold py-2 px-5 rounded-full shadow-lg">Checkout <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-600 mt-2">Shops manage inventory digitally, ensuring the customer never orders an <span class="font-bold">out-of-stock item</span>.</p>
+            </div>
+
+            <!-- SCREEN 3: DELIVERY (Checkout & Tracking) -->
+            <div class="phone-mockup-container">
+                <div class="flow-step-title mb-4">Step 3: Fast, Local Delivery</div>
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="screen-header">
+                            <div><i class="fa-solid fa-chevron-left"></i> Checkout</div>
+                            <div><i class="fa-solid fa-circle-check text-green-500"></i></div>
+                        </div>
+
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Order Confirmed</h2>
+
+                        <div class="checkout-summary-box mb-4">
+                            <p class="text-lg font-bold text-gray-800">Delivery in Progress</p>
+                            <p class="text-sm text-gray-500 mb-3">Order #LB9823 from Veena General Store</p>
+
+                            <div class="flex justify-between items-center p-3 rounded-lg bg-red-50 mb-3">
+                                <p class="font-bold text-red-600">Estimated Arrival:</p>
+                                <div class="delivery-time-badge">22 Minutes</div>
+                            </div>
+
+                            <div class="flex items-center mb-3">
+                                <i class="fa-solid fa-person-biking text-4xl text-blue-600 mr-4"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-900">Delivery Partner: Jomon T.</p>
+                                    <p class="text-xs text-gray-500">On a scooter (KL-07-AL-XXXX)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-semibold text-gray-700 mb-3">Payment Summary</h3>
+
+                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                            <div class="flex justify-between text-sm mb-2">
+                                <p>Subtotal (3 items)</p>
+                                <p>₹535.00</p>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <p>LocalBee Delivery Fee</p>
+                                <p>₹35.00</p>
+                            </div>
+                            <div class="flex justify-between text-sm mb-4 border-t pt-2">
+                                <p class="font-bold">Total Amount</p>
+                                <p class="font-bold">₹570.00</p>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <p class="font-medium text-green-600">Paid by UPI</p>
+                                <i class="fa-solid fa-lock text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <div class="h-12"></div> <!-- Spacer -->
+
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-600 mt-2">The hyper-efficient local logistics network ensures deliveries are completed in <span class="font-bold">under 30 minutes</span>.</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
